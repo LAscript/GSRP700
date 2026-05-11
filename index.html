@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden State Roleplay | Relaunch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;scroll-behavior:smooth;}
+    body{
+      background:#05070d;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:radial-gradient(circle at top right, rgba(251,191,36,.12), transparent 35%),
+      radial-gradient(circle at bottom left, rgba(59,130,246,.08), transparent 30%);
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    header{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px 20px;
+      background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),url('banner.jpg') center/cover;
+      position:relative;
+    }
+
+    header::after{
+      content:'';
+      position:absolute;
+      bottom:0;
+      width:100%;
+      height:150px;
+      background:linear-gradient(to top,#05070d,transparent);
+    }
+
+    h1{
+      font-size:clamp(3rem,8vw,7rem);
+      font-weight:900;
+      text-transform:uppercase;
+      background:linear-gradient(90deg,#fbbf24,#ffffff,#f59e0b);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:glow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow{
+      from{filter:drop-shadow(0 0 10px rgba(251,191,36,.2));}
+      to{filter:drop-shadow(0 0 30px rgba(251,191,36,.6));}
+    }
+
+    .subtitle{
+      font-size:1.4rem;
+      margin-top:15px;
+      color:#d1d5db;
+      max-width:900px;
+    }
+
+    .btn{
+      margin-top:30px;
+      padding:16px 32px;
+      background:linear-gradient(90deg,#f59e0b,#fbbf24);
+      color:black;
+      font-weight:700;
+      text-decoration:none;
+      border-radius:14px;
+      transition:.3s;
+      box-shadow:0 10px 30px rgba(245,158,11,.25);
+    }
+
+    .btn:hover{
+      transform:translateY(-4px) scale(1.04);
+    }
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      padding:18px 40px;
+      backdrop-filter:blur(14px);
+      background:rgba(5,7,13,.55);
+      display:flex;
+      justify-content:space-between;
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:20px;
+      font-weight:600;
+    }
+
+    section{
+      padding:100px 20px;
+      max-width:1300px;
+      margin:auto;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:3rem;
+      margin-bottom:20px;
+    }
+
+    .section-desc{
+      text-align:center;
+      max-width:800px;
+      margin:0 auto 50px;
+      color:#9ca3af;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:24px;
+    }
+
+    .card{
+      background:rgba(17,24,39,.65);
+      border:1px solid rgba(255,255,255,.06);
+      padding:30px;
+      border-radius:24px;
+      transition:.35s;
+      backdrop-filter:blur(16px);
+      box-shadow:0 12px 35px rgba(0,0,0,.35);
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:rgba(251,191,36,.35);
+      box-shadow:0 20px 50px rgba(251,191,36,.12);
+    }
+
+    .card h3{
+      color:#fbbf24;
+      margin-bottom:15px;
+      font-size:1.4rem;
+    }
+
+    .status-box{
+      text-align:center;
+      padding:50px;
+      background:linear-gradient(135deg,rgba(127,29,29,.25),rgba(17,24,39,.7));
+      border:1px solid rgba(239,68,68,.25);
+      border-radius:24px;
+      box-shadow:0 10px 35px rgba(0,0,0,.35);
+    }
+
+    .status-box h2{font-size:2.4rem;color:#ef4444;margin-bottom:15px;}
+
+    footer{
+      padding:50px 20px;
+      text-align:center;
+      color:#6b7280;
+      border-top:1px solid rgba(255,255,255,.05);
+      margin-top:50px;
+    }
+
+    .fade-in{
+      opacity:0;
+      transform:translateY(30px);
+      animation:fadeInUp 1s forwards;
+    }
+
+    @keyframes fadeInUp{
+      to{opacity:1;transform:translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div><strong>GSRP</strong></div>
+  <div>
+    <a href="#changes">Changes</a>
+    <a href="#status">Status</a>
+    <a href="#community">Community</a>
+  </div>
+</nav>
+
+<header>
+  <h1 class="fade-in">Golden State Roleplay</h1>
+  <p class="subtitle fade-in">A new chapter. A stronger future. Rebuilding smarter, leaner, and better than ever.</p>
+  <a href="#changes" class="btn fade-in">Explore Relaunch</a>
+</header>
+
+<section id="changes">
+  <h2 class="section-title">Relaunch Changes</h2>
+  <p class="section-desc">Golden State Roleplay is not shutting down. We are restructuring for long-term success.</p>
+  <div class="grid">
+    <div class="card"><h3>Cost Reduction</h3><p>Cutting unnecessary expenses and focusing on essentials only.</p></div>
+    <div class="card"><h3>Ownership Review</h3><p>Leadership is being reviewed to ensure active contribution and accountability.</p></div>
+    <div class="card"><h3>System Improvements</h3><p>Optimising scripts, performance, and player experience.</p></div>
+    <div class="card"><h3>Future Growth</h3><p>Building a more sustainable and scalable RP community.</p></div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="status-box">
+    <h2>Servers Are Currently Down</h2>
+    <p><strong>QBcore / Standalone</strong> servers are offline during relaunch and restructuring.</p>
+    <p>We’re working behind the scenes to deliver a stronger, more stable experience.</p>
+  </div>
+</section>
+
+<section id="community">
+  <h2 class="section-title">Thank You Community</h2>
+  <p class="section-desc">Thank you to everyone who has supported GSRP. This is only the beginning of something greater.</p>
+</section>
+
+<footer>
+  Golden State Roleplay © 2026 • One State. One Community. Endless Possibilities.
+</footer>
+
+</body>
+</html>
